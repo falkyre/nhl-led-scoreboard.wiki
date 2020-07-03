@@ -8,6 +8,9 @@
   
 ### Latest Changes
 #### V1.3.0
+
+> **_****NOTE:****_** If you are coming from an older version, you must delete your config.json and run the nhl_setup app to create a new version that will work properly with the new scoreboard software.
+
 App now has some other functionality right from the command line, including the ability to verify your config against a schema of what the scoreboard requires, check the version of the setup app and also create a simple one team with all defaults configuration.  Here are the command line options:
 
 ```
