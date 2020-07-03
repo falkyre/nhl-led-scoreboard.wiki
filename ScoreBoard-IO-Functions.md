@@ -19,12 +19,12 @@
 The SBIO PushButton addition to the NHL scoreboard was created to add a physical push button to your scoreboard and have it run within the scoreboard rather than a seperate process on your Pi.  With this button, you have the ability to reboot and poweroff your Raspberry Pi as well as trigger the display of a preferred board.  The timing of the reboot command and the poweroff command are configurable.  If you don't want to do a reboot or poweroff, there are settings to override those functions to lauch whatever process you want.   You can also have the single press of the button launch a process or script of your choice. 
 
 When a reboot command is triggered, **REBOOT** in green will display on your scoreboard.  
-![reboot display](../../assets/images/reboot_display.jpg)
+![reboot display](https://github.com/falkyre/nhl-led-scoreboard/raw/master/assets/images/reboot_display.jpg)
 
 When the poweroff command is triggered, **! HALT !** is displayed in red.  
-![halt display](../../assets/images/halt_display.jpg)
+![halt display](https://github.com/falkyre/nhl-led-scoreboard/raw/master/assets/images/halt_display.jpg)
 
-When you are using the button to display a preferrered board, it will inject your preferred board into the loop for the different states.  Once your preferred board is done displaying, the loop will contiunue from the board that was interrupted.
+When you are using the button to display a preferred board, it will inject your preferred board into the loop for the different states.  Once your preferred board is done displaying, the loop will continue from the board that was interrupted.
 
 > **_NOTE:_**  If you are using this PushButton functionality as part of the NHL LED Scoreboard, remove any other button scripts you may have as they will conflict with the scoreboard PushButton.
 
@@ -34,19 +34,19 @@ The PushButton code utilizes the [**gpiozero**](https://gpiozero.readthedocs.io/
 ```
 pi@raspberrypi:~$ sudo apt install python3-gpiozero
 ```
-> **_NOTE:_**  The gpiozero library will be included as part of the [install.sh](../../scripts/install.sh).
+> **_NOTE:_**  The gpiozero library will be included as part of the [install.sh](https://github.com/falkyre/nhl-led-scoreboard/raw/master/scripts/install.sh).
 
 The library uses the BCM pin numbering scheme and the PushButton code relies on that.  The numbering is as shown in the image below.  Anything marked GPIO can be used as a pin number.
 
-![gpiozero pins](../../assets/images/gpiozero.png)
+![gpiozero pins](https://github.com/falkyre/nhl-led-scoreboard/raw/master/assets/images/gpiozero.png)
 
 ## Hardware
 In order for the PushButton to work properly, you need to have a momentary, non-latching PushButton.  You can get these buttons from any shop that sells a Raspberry Pi or Arduino.  Most buttons do not come with leads soldered on so you will have to make a choice on what you need.  The button that I selected for my build is the Squid Button (non-latching) [https://www.monkmakes.com/squid-button/](https://www.monkmakes.com/squid-button/).  
 
 
-Squid Button![squidbutton](../../assets/images/squid_button.jpg)
-Button Mounted on Panel![buttonmounted](../../assets/images/button_mounted.jpg)
-Button connected to Pin 25 on bonnet![buttonpin25](../../assets/images/bonnet_pushbutton.jpg)
+Squid Button![squidbutton](https://github.com/falkyre/nhl-led-scoreboard/raw/master/assets/images/squid_button.jpg)
+Button Mounted on Panel![buttonmounted](https://github.com/falkyre/nhl-led-scoreboard/raw/master/assets/images/button_mounted.jpg)
+Button connected to Pin 25 on bonnet![buttonpin25](https://github.com/falkyre/nhl-led-scoreboard/raw/master/assets/images/bonnet_pushbutton.jpg)
 
 One side of your PushButton connects to a ground pin on your bonnet or HAT and the other connects to an open usable pin on the bonnet or HAT.  The pins available to use with the NHL Scoreboard are as follows:
 
