@@ -1,11 +1,10 @@
-Step 1 - Raspberry Pi OS Lite
+# Step 1 - Raspberry Pi OS Lite
+
 To be sure that you have the best performance possible, this project requires Raspberry Pi OS Lite.
 
 This software has been tested on both 32 and 64 bit raspi OS Trixie and will also work on the Legacy 32 bit lite (bookworm)
 
 This version does not have a GUI which allows the Pi to dedicate as much resource as possible to the scoreboard.
-
-scoreboard demo
 
 Follow these instructions to install Raspberry Pi OS Lite on your Raspberry Pi and once you are up and running comeback to
 
@@ -18,15 +17,16 @@ this page.
 
 You will want to follow this section specifically for using the [Raspberry Pi Imager](https://www.raspberrypi.com/documentation/computers/getting-started.html#installing-the-operating-system)
 
-Step 2 - Time Zones
+
+# Step 2 - Time Zones
 Before you start installing anything, make sure your raspberry pi is set to your local time zone. Usually, you do so when you install Raspian, but if you think you skipped that part, you can change it by running sudo raspi-config
 
-Step 3 - Installing Git
+# Step 3 - Installing Git
 You will need to install Git on your raspberry pi in order to download the software. To do so, run this command.
 
-sudo apt install git
+`sudo apt install git`
 
-Step 4 - Installing the NHL scoreboard software
+# Step 4 - Installing the NHL scoreboard software
 This installation process might take some time because it will install all the dependencies.
 
 ```
@@ -48,6 +48,10 @@ git pull
 chmod +x scripts/install.sh
 ./scripts/install.sh
 ```
+>[!NOTE]
+> The install.sh has an upgrade option, use that to do your upgrade
+
+
 If you face any issue after updating, rerun the install and it should fix it. otherwise check the issue section to see if a solution as been found for your problem. If not open an issue and I'll find a solution.
 
 Removing/uninstalling the software
