@@ -17,6 +17,9 @@ this page.
 
 You will want to follow this section specifically for using the [Raspberry Pi Imager](https://www.raspberrypi.com/documentation/computers/getting-started.html#installing-the-operating-system)
 
+>[!NOTE]
+> In previous versions of the Raspberry Pi OS, the default user is named **pi**. This is no longer the case.  You choose your user name.  Anywhere in the following documentation, {username} references the username you created on OS setup.
+
 
 # Step 2 - Time Zones
 Before you start installing anything, make sure your raspberry pi is set to your local time zone. Usually, you do so when you install Raspian, but if you think you skipped that part, you can change it by running sudo raspi-config
@@ -27,6 +30,23 @@ You will need to install Git on your raspberry pi in order to download the softw
 `sudo apt install git`
 
 # Step 4 - Installing the NHL scoreboard software
+
+### Note about python
+Everything python related is now installed in a virtual environment that is located in the /home/<username>/nhl-led-scoreboard/venv directory.  The bashrc script contains code that will auto activate the venv and deactivate upon entering and leaving the /home/{username}/nhl-led-scoreboard directory.  The purpose behind this is to keep the OS install as clean as possible and the Python 3.11 in Bookworm will not let you install over system installed packages.  In order to run the code from the command line using sudo, the python command **`must`** now reference the virtual environment installation and not the globally installed one.  Everything is handled when the install.sh image is run but if you are asked to run the code via command line for troubleshooting issues, see below.
+
+**Run with the venv**
+> `sudo /home/{username}/nhlsb-venv/bin/python3 ./src/main.py [command line options]`
+
+Also, when you change to the nhl-led-scoreboard directory, your virtual environment will automatically be activate (and deactivated when you leave it).  You can tell your virtual environment is active by your shell prompt.  This is what it looks like:.
+
+> `(nhlsb-venv){username}@scoreboard: ~/nhl-led-scoreboard (main)$`
+
+The front part of your prompt shows the name of the virtual environment.  The part after the nhl-led-scoreboard shows the git branch.
+
+>[!IMPORTANT]
+>If you need to activate your venv for whatever reason, the command is:
+>`source /home/{user name}/nhlsb-venv/bin/activate` and `deactivate` will deactivate it
+
 This installation process might take some time because it will install all the dependencies.
 
 ```
@@ -36,11 +56,22 @@ cd nhl-led-scoreboard/
 chmod +x scripts/install.sh
 ./scripts/install.sh
 ```
+>[!IMPORTANT]
+> The install.sh script has a check to see if you are running on the proper architecture first.  If you are on a supported architecture (raspberry pi zero 2w to raspberry pi4), then the script will continue.
+> The install.sh script has checks after each major section (OS package install, python package installs and rgb matrix install) that will catch if there are any errors.  Typically, rerunning the install.sh can fix these as the errors might be due to slow internet or a dying SD card.  Pay attention to the output of the script.
 
-Important Step after installation.
+## Important Step after successful installation.
+
+### REBOOT 
+Before you do anything/try else, a reboot is needed to get the Raspberry Pi into optimal operating order for the scoreboard software.
+
+## Important after you reboot
 If it's a first install of the software, there is no config.json only a config.json.sample. This is normal. You need to configure your scoreboard. Follow the steps in the [Configuration](https://github.com/riffnshred/nhl-led-scoreboard/wiki/Step-by-step-guide.#configuration) section of this documentation.
 
-Updating your software.
+### Updating your software.
+>[!NOTE]
+> Read the new release notes as sometimes the release may have it's own instructions for doing an update.  If there are no instructions, use the below.
+> The install.sh has an upgrade option, you will be able to use that to do your upgrade.  It does the stuff below for you (and some more).  
 ```
 git reset --hard
 git checkout main
@@ -48,13 +79,11 @@ git pull
 chmod +x scripts/install.sh
 ./scripts/install.sh
 ```
->[!NOTE]
-> The install.sh has an upgrade option, use that to do your upgrade
 
 
 If you face any issue after updating, rerun the install and it should fix it. otherwise check the issue section to see if a solution as been found for your problem. If not open an issue and I'll find a solution.
 
-Removing/uninstalling the software
+### Removing/uninstalling the software
 Sometimes, the only way to fix the issues after an update is to delete and reinstall. From the home folder (where the nhl-led-scoreboard is installed to) ,run these commands
 
 ```
@@ -65,23 +94,25 @@ sudo rm -rf nhlsb-venv
 
 Then run the installation commands above.
 
-Step 5 - Configuring your scoreboard.
-note Since V1.1.2, you won't need to reconfigure your board everytime you update, UNLESS we add a major feature or we make a major update. There is 2 way to configure you board:
+# Step 5 - Configuring your scoreboard.
 
-Using the nhl_setup app (recommended)
-nhl setup
+There are 2 ways to configure your board:
 
-From the root of the nhl-led-scoreboard, run this command: ./nhl_setup. Please take a look at the documentation here: [nhl_setup/README.md](https://github.com/falkyre/nhl-setup/tree/main/nhl_setup)
+## Using the nhl_setup app (recommended)
+>[!NOTE] 
+>This **ONLY** creates or updates the `config.json` that the scoreboard needs.  It doesn't produce any type of out to the LED Matrix.
+
+From the root of the nhl-led-scoreboard, run this command: ./nhl_setup. Please take a look at the documentation here: [nhl_setup/README.md](https://github.com/falkyre/nhl-setup/blob/main/README.md)
 
 
-Configuring manualy.
-If you have no issue working with json files in a prompt, you can still configure manualy.
+## Configuring manually
+If you have no issue working with json files in a prompt, you can still configure manually.
 
 FIRST, you will need to make a copy of the config.json.sample and rename it config.json. Then open it and modify the options.
 
 If it's a first install of the software, there is no config.json only a config.json.sample. This is normal. You need to configure your scoreboard. Fallow the steps in the [Configuration](https://github.com/riffnshred/nhl-led-scoreboard/wiki/Step-by-step-guide.#configuration) section of this documentation.
 
-Step 6 - Testing and Optimization
+# Step 6 - Testing and Optimization
 
 
 If you have been using a Led matrix on a raspberry pi before and know how to run it properly skip this part.
@@ -90,23 +121,19 @@ If you just bought your Led matrix and want to run this software right away, fir
 
 Depending on your setup, you will need to configure the scoreboard using specific command flags when you run it.
 
-To do so, start by disabling the audio of the raspberry pi (this is a must to run the led matrix properly).
+The install.sh script takes care of the OS specific tweaks that are suggested by the owner of the rgb-led-matrix library.  He has them listed in his [Troubleshooting Section](https://github.com/hzeller/rpi-rgb-led-matrix?tab=readme-ov-file#troubleshooting) if you want to look.
 
-From the root of the pi run the following commands.
-
-cat <<EOF | sudo tee /etc/modprobe.d/blacklist-rgb-matrix.conf
-blacklist snd_bcm2835
-EOF
-
-sudo update-initramfs -u
-reboot the pi
-
-sudo reboot now
 Now let's show something on the screen. Get to the matrix submodule and run some samples.
 
+
+```
+cd $HOME
+source $HOME/nhlsb-venv/bin/activate
 cd nhl-led-scoreboard/submodules/matrix/bindings/python/samples
-sudo python3 runtext.py --led-rows=32 --led-cols=64 --led-gpio-mapping=adafruit-hat --led-brightness=60
-If you've done the anti-flickering mod, use this flag instead --led-gpio-mapping=adafruit-hat-pwm
+sudo $HOME/nhlsb-venv/bin/python3 runtext.py --led-rows=32 --led-cols=64 --led-gpio-mapping=adafruit-hat --led-brightness=60
+```
+>[!NOTE]
+>If you've done the anti-flickering mod, use this flag instead --led-gpio-mapping=adafruit-hat-pwm
 
 You should see "Hello World" scroll on screen.
 
@@ -156,11 +183,11 @@ Using either a raspberry Zero, 3B+, 3A+ and 4B with an Adafruit HAT or Bonnet, h
 
 Do the hardware mod found in the [Improving flicker section](https://github.com/hzeller/rpi-rgb-led-matrix#improving-flicker).
 
-Disable the onboard sound. You can find how to do it from the [Troubleshooting sections](https://github.com/hzeller/rpi-rgb-led-matrix#troubleshooting)
+Disable the onboard sound (install.sh does this for you). You can find how to do it from the [Troubleshooting sections](https://github.com/hzeller/rpi-rgb-led-matrix#troubleshooting)
 
 From the same section, run the command that removes the Bluetooth firmware, Unless you use any Bluetooth device with your Pi.
 
-Finally, these are the flag I use. (ONLY USE THESE FLAGS IF YOU'VE DONE THE HARDWARD ANTI-FLICKERING
+Finally, these are the flag I use. (ONLY USE THESE FLAGS IF YOU'VE DONE THE HARDWARE ANTI-FLICKERING
 
 MOD. If not, replace the first flag with --led-gpio-mapping=adafruit-hat).
 
@@ -173,19 +200,23 @@ Start by running your board and see if it runs properly. If you use the typical 
 
 If you've done the anti-flickering mod, change the --led-gpio-mapping=adafruit-hat for --led-gpio-mapping=adafruit-hat-pwm
 
-sudo python3 src/main.py --led-gpio-mapping=adafruit-hat --led-brightness=60 --led-slowdown-gpio=2
-Step 7 - NOW TO RUN IT
+Make sure you are in your home directory:  `cd $HOME`
+`sudo $HOME/nhlsb-venv/bin/python3 src/main.py --led-gpio-mapping=adafruit-hat --led-brightness=60 --led-slowdown-gpio=2`
+
+# Step 7 - NOW TO RUN IT
+
 Once you know it runs well, turn off your command prompt. SURPRISE !!! the screen stop! That's because the SSH connection is interrupted and so the python script stopped.
 
-There are multiple ways to run the Scoreboard on it's own. I'm going to cover 2 ways. One that's a bit more hand's on, and the other will run the board automatically (and even restart in case of a crash).
+There are multiple ways to run the Scoreboard on it's own.  This is the method that I suggest and the one used on the image.
 
-Method 1 Using Supervisor
+## Supervisor
 
 Supervisor is a Process Control System. Once installed and configured it will run the scoreboard for you and restart it in case of a crash. What's even better is that you can also control the board from your phone !!!!
 
 To install Supervisor, run this installation command in your terminal.
 
-sudo apt-get install supervisor
+`sudo apt-get install supervisor`
+
 Once the process done, open the supervisor config file,
 
 sudo nano /etc/supervisor/supervisord.conf
@@ -208,10 +239,27 @@ command=[SCOREBOARD COMMAND]
 directory=[LOCATION OF THE SCOREBOARD DIRECTORY]
 autostart=true
 autorestart=true
-Than fill in the missing information. For the command, insert the command that worked for you when you tested the scoreboard. If you used the same as mine then this line should look like, command=sudo python3 src/main.py --led-gpio-mapping=adafruit-hat-pwm --led-brightness=60 --led-slowdown-gpio=2. Lastly, for the directory, insert the location of the scoreboard directory. It should be something like /home/{user}/nhl-led-scoreboard. If you use the base account "pi" then the {user} will be pi.
 
-Now, reboot the raspberry pi. It should run the scoreboard automatically. Open a browser and enter the ip address of your raspberry pi in the address bar fallowing of :9001. It should look similar to this 192.168.2.19:9001. You will see the supervisor dashboard with the scoreboard process running. If you see the dashboard but no process, reboot the pi and refresh the page.
+
+Then fill in the missing information. For the command, insert the command that worked for you when you tested the scoreboard, but without the sudo as supervisor runs as the root user. 
+
+Here's an example from one of my boards.
+
+```
+[program:scoreboard]
+command=/home/falkyre/nhlsb-venv/bin/python3 ./src/main.py  --led-rows=64 --led-cols=128 --led-slowdown-gpio=4 --led-brightness=40 --led-row-addr-type=3 --led-pwm-lsb-nanoseconds=300 --led-panel-type=FM6126A
+directory=/media/falkyre/SSD/source/nhl-led-scoreboard
+autostart=true
+autorestart=true
+```
+
+Now, reboot the raspberry pi. It should run the scoreboard automatically. Open a browser and enter the ip address of your raspberry pi in the address bar following of :9001. It should look similar to this `http://192.168.2.19:9001`. You will see the supervisor dashboard with the scoreboard process running. If you see the dashboard but no process, reboot the pi and refresh the page.
 
 You should be up and running now. From the supervison dashboard, you can control the process of the scoreboard (e.g start, restart, stop).
 
-To troubleshoot the scoreboard using supervision, you can click on the name of the process to see the latest log of the scoreboard. This is really useful to know what the scoreboard is doing in case of a problem.
+To troubleshoot the scoreboard using supervisor, you can click on the name of the process to see the latest log of the scoreboard. This is really useful to know what the scoreboard is doing in case of a problem.
+
+# Reference GitHub Repositories
+1. https://github.com/hzeller/rpi-rgb-led-matrix
+2. https://github.com/riffnshred/nhl-led-scoreboard
+3. https://github.com/riffnshred/nhl-led-scoreboard/wiki
