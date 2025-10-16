@@ -1,5 +1,6 @@
 ![nhl_setup](../../assets/images/nhl_setup.gif)
 
+This has been to it's own [NHL Setup Repository](https://github.com/falkyre/nhl-setup)
 # History
 * V2025.10.1 - October 14, 2025
 * V2025.10.0 - October 6, 2025
