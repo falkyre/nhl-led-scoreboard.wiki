@@ -1,12 +1,23 @@
 ![nhl_setup](../../assets/images/nhl_setup.gif)
-### History
-* V1.3.0 - Wx version - May 10, 2020
-* V1.2.1 - "Maple Leafs" fix - April 1, 2020
-* V1.2.0 - covid 19 board configs - ntjoumas - March 31, 2020
-* V1.1.0 - Error Message and readme fix - March 24, 2020
-* V1.0.0 - Initial release - March 14, 2020
-  
-### Latest Changes
+
+#History
+V2025.10.1 - October 14, 2025
+V2025.10.0 - October 6, 2025
+V1.6.3 - May 14, 2022
+V1.4.0 - September 25, 2020
+V1.3.0 - Wx version - May 10, 2020
+V1.2.1 - "Maple Leafs" fix - April 1, 2020
+V1.2.0 - covid 19 board configs - ntjoumas - March 31, 2020
+V1.1.0 - Error Message and readme fix - March 24, 2020
+V1.0.0 - Initial release - March 14, 2020
+
+##Latest Changes
+
+V2025.10.1
+If you install board plugins using the new plugin system, the nhl_setup will read what plugins you installed and add them to the board selection list for the different states. Addition of the forecast_show_today option in the weather forecast section of config. The nhl_setup will also add in missing required fields in the config.json if some have been added between scoreboard releases.
+
+V2025.10.0
+Move to dedicated repository Remove Coyotes and replace with Mammoth. Rename the seasoncountdown board to season_countdown. Generate 32 and 64 bit binaries and attach to this release.### Latest Changes
 #### V1.3.0
 
 > **_****NOTE:****_** If you are coming from an older version, you must delete your config.json and run the nhl_setup app to create a new version that will work properly with the new scoreboard software.
