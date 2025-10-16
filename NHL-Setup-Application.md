@@ -1,15 +1,15 @@
 ![nhl_setup](../../assets/images/nhl_setup.gif)
 
 # History
-V2025.10.1 - October 14, 2025
-V2025.10.0 - October 6, 2025
-V1.6.3 - May 14, 2022
-V1.4.0 - September 25, 2020
-V1.3.0 - Wx version - May 10, 2020
-V1.2.1 - "Maple Leafs" fix - April 1, 2020
-V1.2.0 - covid 19 board configs - ntjoumas - March 31, 2020
-V1.1.0 - Error Message and readme fix - March 24, 2020
-V1.0.0 - Initial release - March 14, 2020
+* V2025.10.1 - October 14, 2025
+* V2025.10.0 - October 6, 2025
+* V1.6.3 - May 14, 2022
+* V1.4.0 - September 25, 2020
+* V1.3.0 - Wx version - May 10, 2020
+* V1.2.1 - "Maple Leafs" fix - April 1, 2020
+* V1.2.0 - covid 19 board configs - ntjoumas - March 31, 2020
+* V1.1.0 - Error Message and readme fix - March 24, 2020
+* V1.0.0 - Initial release - March 14, 2020
 
 ## Latest Changes
 
