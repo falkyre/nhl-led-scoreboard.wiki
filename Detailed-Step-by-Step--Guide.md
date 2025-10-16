@@ -66,6 +66,17 @@ chmod +x scripts/install.sh
 Before you do anything/try else, a reboot is needed to get the Raspberry Pi into optimal operating order for the scoreboard software.
 
 ## Important after you reboot
+
+Try to run the samples for the rgb-led-matrix first.  The commands below will give an idea how to run the samples.  Note the options for the rgb-led-matrix (--led*) can be different from what LED panel you may have.  This is where you need to experiment with the options to get them right.
+
+```
+rpi@nhl-led-scoreboard-office:~ $ cd nhl-led-scoreboard/
+(nhlsb-venv) rpi@nhl-led-scoreboard-office:~/nhl-led-scoreboard $ which python
+/home/rpi/nhlsb-venv/bin/python
+(nhlsb-venv) rpi@nhl-led-scoreboard-office:~/nhl-led-scoreboard $ cd submodules/matrix/bindings/python/samples/
+(nhlsb-venv) rpi@nhl-led-scoreboard-office:~/nhl-led-scoreboard/submodules/matrix/bindings/python/samples $ sudo env "PATH=$PATH" python runtext.py --led-gpio-mapping=adafruit-hat-pwm --led-brightness=60 --led-slowdown-gpio=3 --led-rgb-sequence=rgb --led-rows=64 --led-cols=128 --led-pwm-bits=10
+Press CTRL-C to stop sample
+```
 If it's a first install of the software, there is no config.json only a config.json.sample. This is normal. You need to configure your scoreboard. Follow the steps in the [Configuration](https://github.com/riffnshred/nhl-led-scoreboard/wiki/Step-by-step-guide.#configuration) section of this documentation.
 
 ### Updating your software.
