@@ -76,7 +76,7 @@ This issue should be resolved in a future release.
 ## 🔄 Step 4: Update Plugins
 Once plugins.json is updated and cleanup is complete, run:
 
-`python plugins sync`
+`python plugins.py sync`
 This will download and install the latest plugin versions.
 
 ✅ Done!
