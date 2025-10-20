@@ -5,15 +5,27 @@ Whenever lives or financial decisions may be impacted by weather events, profess
 
 ## Python Requirements
 The weather and alert boards require certain python libraries in order to function properly.   These python packages can be installed using pip3:
-env-canada>=0.0.35
+env-canada>=0.11.3
 noaa-sdk>=0.1.18
-pyowm>=3.0.0
 
 
 ## Description
 
 There are 2 boards that have been created to provide current weather observations and weather alerts. For the observations, there are two data feeds used: Environment Canada (EC) (no api key required) and Open Weather Map (OWM) (API key required). OWM can be used worldwide for observations while EC is for Canada only. For weather alerts, there are also two feeds: EC (Canada only) and National Weather Service (NWS) (US Only). The Weather observation board (called weather) can be added to any of the states (off\_day, scheduled, intermission or post\_game) while the Alerts board will &quot;interrupt&quot; any currently displayed board once and then the alert will be added as an extra page in the main weather board. Both the weather and alert boards use your latitude and longitude based on the IP address of your Raspberry Pi to get the weather information.
 
+## OWM Keys
+There are two types of keys that OWM now offer.  The "free" key only provides current conditions, no forecasts.  This key will not work with the OWM code.  The OWM Key you need is the One Call 3.0 API.  This is a subscription and will require some form of payment method (credit card etc) to subscribe to it.  The daily limits are 1000 calls per day and then for every call after the 1000, it's 0.015USD per call.  See [One Call 3.0 API Pricing](https://openweathermap.org/price).  You must click on the Subscribe button to get setup for the proper API key.  If you create an OWM account and just go to the API keys tab in your account and create an API key, this key will not work.
+
+In your account, check the Billing Plans tab (the blue rectangle in the image)
+
+<img width="995" height="291" alt="image" src="https://github.com/user-attachments/assets/1271ed16-c585-4622-941a-f7542dc10dd2" />
+
+If you are subscribed to the One Call 3.0 API, your tab should like like the image below:
+
+<img width="1149" height="570" alt="image" src="https://github.com/user-attachments/assets/114a6dd3-1d3f-4c38-b089-159a32e7e8b5" />
+
+
+ 
 ## Board Name
 
 The name of the board that can be added to the different states is : **weather**
