@@ -1,4 +1,4 @@
-## _As of November 2025_
+_As of November 2025_
 * [Holidays Board](https://github.com/kas21/nls-plugin-holiday-countdown-board) [Readme](https://github.com/kas21/nls-plugin-holiday-countdown-board/blob/main/README.md) Board Name: **holiday_countdown_board**
 * [NFL Board](https://github.com/kas21/nls-plugin-nfl-board) [Readme](https://github.com/kas21/nls-plugin-nfl-board/blob/main/README.md) Board name: **nfl_board**
 
